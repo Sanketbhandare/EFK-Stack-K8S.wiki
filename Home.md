@@ -10,13 +10,13 @@ When running multiple applications and services on a Kubernetes cluster, it is i
 ## What is EFK?
 -----------------------
 
-**EFK ** stands for **Elasticsearch, Fluentd, and Kibana**. EFK is open-source choice for the Kubernetes log aggregation and analysis.
+**EFK** stands for **Elasticsearch, Fluentd, and Kibana**. EFK is open-source choice for the Kubernetes log aggregation and analysis.
 
-**Elasticsearch ** is a distributed & scalable search engine. Its primary work is to store logs and retrive logs from fluentd.
+**Elasticsearch** is a distributed & scalable search engine. Its primary work is to store logs and retrive logs from fluentd.
 
-**Fluentd ** is a log collection agent which support multiple data sources and output formats. It is unifying layer between systems that genrate log data and systems that store log data. It is managed by CNCF, so used widely in K8S environments.
+**Fluentd** is a log collection agent which support multiple data sources and output formats. It is unifying layer between systems that genrate log data and systems that store log data. It is managed by CNCF, so used widely in K8S environments.
 
-**Kibana ** is UI tool for querying, data visualization and dashboards. It is a query engine which allows you to explore your log data, build visualizations / dashboards, query-specific logs or indexed data to filter out information for analysing issues. Kibana Query Language (KQL) is used for querying elasticsearch data.
+**Kibana** is UI tool for querying, data visualization and dashboards. It is a query engine which allows you to explore your log data, build visualizations / dashboards, query-specific logs or indexed data to filter out information for analysing issues. Kibana Query Language (KQL) is used for querying elasticsearch data.
 
 ## Demonstration
 -----------------------
@@ -35,16 +35,16 @@ Source: https://medium.datadriveninvestor.com/centralised-log-management-clm-usi
 ## Setup in Kubernetes:
 -----------------------
 ### ElasticSearch 
-**Components used ** --> StatefulSet, Headless Service, Storage Class, Persistent Volume 
-**Usage ** --> To persist the log data and ElasticSearch Headless service is exposed for Fluentd & Kibana to connect it. 
+**Components used** --> StatefulSet, Headless Service, Storage Class, Persistent Volume <br>
+**Usage** --> To persist the log data and ElasticSearch Headless service is exposed for Fluentd & Kibana to connect it. <br>
 
 ### Fluentd
-**Components used ** --> DaemonSet, ClusterRole, ClusterRoleBinding, ServiceAccount
-**Usage ** --> Runs on all nodes in K8S Cluster to collect the container logs. It connects to ElasticSearch Service endpoint to forward the logs.
+**Components used** --> DaemonSet, ClusterRole, ClusterRoleBinding, ServiceAccount <br>
+**Usage** --> Runs on all nodes in K8S Cluster to collect the container logs. It connects to ElasticSearch Service endpoint to forward the logs.<br>
 
 ### Kibana
-**Components used ** --> Deployment, Service
-**Usage ** --> Connect to ElasticSearch service endpoint.
+**Components used** --> Deployment, Service<br>
+**Usage** --> Connect to ElasticSearch service endpoint.<br>
 
 
 ## Steps for rolling out EFK Stack
@@ -57,7 +57,7 @@ Source: https://medium.datadriveninvestor.com/centralised-log-management-clm-usi
   4. Create ElasticSearch Statefulset 
   5. Verify the ElasticSearch Statefulset from master server
 
-`    kubectl port-forward es-cluster-0 9200:9200` <br>
+    `kubectl port-forward es-cluster-0 9200:9200` <br>
     `curl http://localhost:9200/_cluster/health/?pretty`
 
 ### II. Setup Kibana
@@ -66,7 +66,7 @@ Source: https://medium.datadriveninvestor.com/centralised-log-management-clm-usi
   2. Create NodePort Service for Kibana to access the dashboard
   3. Verify Kibana deployment from master server
 
-`    kubectl port-forward <kibana-pod-name> 5601:5601` <br>
+    `kubectl port-forward <kibana-pod-name> 5601:5601` <br>
     `curl http://localhost:5601/app/kibana`
 
 ### III. Setup Fluentd 
